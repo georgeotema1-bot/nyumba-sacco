@@ -8,20 +8,47 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip ZIP
+      - name: Unzip with Python
         run: |
-          ls -la
-          ZIP_FILE=$(ls *.zip | head -n 1)
-          echo "Unzipping $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d temp_unzip
-          if [ -d "temp_unzip/NyumbaSacco" ]; then
-            cp -r temp_unzip/NyumbaSacco/. .
-          else
-            SUB=$(ls -d temp_unzip/*/ | head -n 1)
-            if [ -n "$SUB" ]; then cp -r "$SUB". .; else cp -r temp_unzip/. .; fi
-          fi
-          rm -rf temp_unzip "$ZIP_FILE"
-          ls -la
+          python3 -c "
+          import glob, zipfile, os, shutil, pathlib
+          zips = glob.glob('*.zip')
+          print('Found zips:', zips)
+          z = zips[0]
+          print('Unzipping', z)
+          with zipfile.ZipFile(z, 'r') as zz:
+              zz.extractall('temp_unzip')
+          src = pathlib.Path('temp_unzip/NyumbaSacco')
+          if src.exists():
+              print('Copying from temp_unzip/NyumbaSacco')
+              for item in src.iterdir():
+                  dest = pathlib.Path(item.name)
+                  if item.is_dir():
+                      shutil.copytree(item, dest, dirs_exist_ok=True)
+                  else:
+                      shutil.copy2(item, dest)
+          else:
+              subdirs = [p for p in pathlib.Path('temp_unzip').iterdir() if p.is_dir()]
+              print('Subdirs:', subdirs)
+              if subdirs:
+                  src2 = subdirs[0]
+                  for item in src2.iterdir():
+                      dest = pathlib.Path(item.name)
+                      if item.is_dir():
+                          shutil.copytree(item, dest, dirs_exist_ok=True)
+                      else:
+                          shutil.copy2(item, dest)
+              else:
+                  for item in pathlib.Path('temp_unzip').iterdir():
+                      dest = pathlib.Path(item.name)
+                      if item.is_dir():
+                          shutil.copytree(item, dest, dirs_exist_ok=True)
+                      else:
+                          shutil.copy2(item, dest)
+          shutil.rmtree('temp_unzip')
+          os.remove(z)
+          print('Done')
+          "
       - name: Commit unzipped files
         run: |
           git config user.name "github-actions"
