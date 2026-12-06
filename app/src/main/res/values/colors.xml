@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="green_primary">#00A651</color>
+    <color name="green_dark">#0A4D23</color>
+    <color name="green_dark_text">#0A3D1E</color>
+    <color name="green_light">#A8E6C5</color>
+    <color name="green_light_bg">#E6F7EE</color>
+    <color name="green_fab">#00A651</color>
+    <color name="background_grey">#F2F2F2</color>
+    <color name="card_grey">#F0F0F0</color>
+    <color name="pill_grey">#EDEDED</color>
+    <color name="border_grey">#C8C8C8</color>
+    <color name="border_dark">#A8A8A8</color>
+    <color name="text_black">#000000</color>
+    <color name="text_grey">#6B6B6B</color>
+    <color name="text_grey_light">#9E9E9E</color>
+    <color name="calculate_disabled_bg">#A8E6C5</color>
+    <color name="calculate_disabled_text">#8A8A8A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

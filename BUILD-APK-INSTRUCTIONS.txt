@@ -1,0 +1,1 @@
+HOW TO GET APK - See chat. Put build.yml into .github/workflows/build.yml on GitHub, then Actions -> Build APK -> Download Artifact.

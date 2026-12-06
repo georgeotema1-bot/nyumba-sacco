@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Nyumba Sacco</string>
+    <string name="loan_calculator">Loan Calculator</string>
+    <string name="loan_type">Loan Type</string>
+    <string name="select_loan_type">Select loan type</string>
+    <string name="amount_ksh">Amount (KSh)</string>
+    <string name="months">Months</string>
+    <string name="calculate">Calculate</string>
+    <string name="service_to_members">Service to Members</string>
+</resources>

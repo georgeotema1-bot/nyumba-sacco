@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="card_corner">28dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+</resources>
