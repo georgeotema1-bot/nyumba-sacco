@@ -1,4 +1,6 @@
 name: Unzip Project
+permissions:
+  contents: write
 on:
   workflow_dispatch:
 jobs:
@@ -8,13 +10,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip ZIP
         run: |
-          unzip -o NyumbaSacco-Step1-FINAL.zip -d temp_unzip
+          ls -la
+          ZIP_FILE=$(ls *.zip | head -n 1)
+          echo "Unzipping $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d temp_unzip
           if [ -d "temp_unzip/NyumbaSacco" ]; then
             cp -r temp_unzip/NyumbaSacco/. .
           else
-            cp -r temp_unzip/. .
+            SUB=$(ls -d temp_unzip/*/ | head -n 1)
+            if [ -n "$SUB" ]; then cp -r "$SUB". .; else cp -r temp_unzip/. .; fi
           fi
-          rm -rf temp_unzip NyumbaSacco-Step1-FINAL.zip
+          rm -rf temp_unzip "$ZIP_FILE"
+          ls -la
       - name: Commit unzipped files
         run: |
           git config user.name "github-actions"
